@@ -1,0 +1,11 @@
+{
+  "name": "Dandelion - Nature Explorer & Environmental Learning",
+  "description": "Child-friendly AI nature exploration app with real camera species recognition, PlantNet & TFLite providers, environmental context, Green Zones geofencing, and nature journal.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

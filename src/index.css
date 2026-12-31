@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* ── Dandelion Design Tokens ── */
+    /* Colors */
+    --color-botanical-green: #18b981;
+    --color-botanical-deep: #087f5b;
+    --color-soft-mint: #ddf7ec;
+    --color-butter-yellow: #ffd866;
+    --color-soft-sun: #fff1b8;
+    --color-sky-blue: #bfeaf7;
+    --color-soft-peach: #ffd6c2;
+    --color-warm-coral: #f58f7c;
+    --color-lavender-mist: #e8e1f8;
+    --color-warm-white: #fffdf8;
+    --color-soft-sky: #f1fafc;
+    --color-pale-mint: #f2faf5;
+    --color-text-primary: #19342f;
+    --color-text-secondary: #60736e;
+    --color-text-muted: #8a9a96;
+
+    /* Spacing tokens */
+    --page-px: 1rem;         /* 16px horizontal page padding */
+    --card-px: 1.25rem;      /* 20px card padding */
+    --card-py: 1.25rem;      /* 20px card padding */
+    --section-gap: 1rem;     /* 16px between sections */
+
+    /* Dimensions */
+    --header-h: 3.5rem;      /* 56px header height */
+    --nav-h: 4rem;           /* 64px navbar height */
+    --nav-safe: env(safe-area-inset-bottom, 0px);
+
+    /* Radii */
+    --radius-card: 1.5rem;   /* 24px standard card */
+    --radius-card-lg: 1.625rem; /* 26px large card */
+    --radius-pill: 9999px;
+    --radius-input: 0.875rem; /* 14px */
+
+    /* Touch targets */
+    --touch-min: 2.75rem;    /* 44px minimum */
+  }
+
+  html {
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    /* Smooth scrolling for anchors */
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: #19342f;
+    background-color: #f1fafc;
+    overflow-x: hidden;
+    /* Prevent content layout shift from scrollbar appearing */
+    scrollbar-gutter: stable;
+  }
+
+  .dark body {
+    color: #f1fafc;
+    background-color: #0c1a2e;
+  }
+
+  /* Ensure images don't overflow their containers */
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  /* Prevent flex children text from overflowing */
+  * {
+    min-width: 0;
+  }
+}
+
+/* ── Utility: Hide scrollbar (cross-browser) ── */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Utility: Safe-area bottom padding for iOS ── */
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+.pb-nav-safe {
+  padding-bottom: max(6rem, calc(4rem + env(safe-area-inset-bottom)));
+}
+
+/* ── Animations ── */
+@keyframes breathePulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(24, 185, 129, 0.25);
+  }
+  50% {
+    transform: scale(1.025);
+    box-shadow: 0 0 24px 6px rgba(24, 185, 129, 0.2);
+  }
+}
+
+.animate-breathe {
+  animation: breathePulse 3.8s ease-in-out infinite;
+}
+
+@keyframes softFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-soft-float {
+  animation: softFloat 4s ease-in-out infinite;
+}
+
+/* ── Camera laser scan animation ── */
+@keyframes laserScan {
+  0%   { top: 4%;  opacity: 0.9; }
+  50%  { top: 92%; opacity: 1;   }
+  100% { top: 4%;  opacity: 0.9; }
+}
+
+/* ── Cloud drift animations (used by DaySkyBackground) ── */
+@keyframes cloudDriftA {
+  0%   { transform: translateX(0px);   }
+  100% { transform: translateX(20px);  }
+}
+@keyframes cloudDriftB {
+  0%   { transform: translateX(0px);   }
+  100% { transform: translateX(-18px); }
+}
+
+@keyframes birdsFlight {
+  0%  { transform: translate3d(-100px, 0, 0) scale(0.8); opacity: 0;   }
+  4%  { opacity: 0.4; }
+  26% { transform: translate3d(calc(100vw + 100px), 25px, 0) scale(0.9); opacity: 0.4; }
+  30% { opacity: 0; }
+  100%{ transform: translate3d(calc(100vw + 100px), 25px, 0) scale(0.9); opacity: 0; }
+}
+
+/* ── Terrarium flutter animations ── */
+@keyframes flutterA {
+  0%   { transform: translate3d(0, 0, 0) rotate(-6deg);   }
+  50%  { transform: translate3d(15px, -16px, 0) rotate(8deg); }
+  100% { transform: translate3d(-10px, -8px, 0) rotate(-4deg); }
+}
+@keyframes flutterB {
+  0%   { transform: translate3d(0, 0, 0) rotate(8deg);     }
+  50%  { transform: translate3d(-16px, -12px, 0) rotate(-6deg); }
+  100% { transform: translate3d(10px, -18px, 0) rotate(10deg);  }
+}
+
+/* ── Focus visible ring for accessibility ── */
+:focus-visible {
+  outline: 2px solid var(--color-botanical-green);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
